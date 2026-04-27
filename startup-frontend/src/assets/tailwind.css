@@ -1,0 +1,198 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  :root {
+    --app-bg: #eef2f7;
+    --app-bg-soft: #f8fafc;
+    --app-surface: #ffffff;
+    --app-surface-2: #f8fafc;
+    --app-surface-3: #e2e8f0;
+    --app-border: #dbe4ee;
+    --app-text: #0f172a;
+    --app-text-soft: #334155;
+    --app-text-muted: #64748b;
+    --app-sidebar: #243047;
+    --app-sidebar-soft: #1b2437;
+    --app-sidebar-text: #c7d2e3;
+    --app-brand: #0f766e;
+    --app-brand-soft: #ccfbf1;
+  }
+
+  html.theme-dark {
+    --app-bg: #020617;
+    --app-bg-soft: #0b1220;
+    --app-surface: #0f172a;
+    --app-surface-2: #111c31;
+    --app-surface-3: #1e293b;
+    --app-border: #253247;
+    --app-text: #f8fafc;
+    --app-text-soft: #dbe7f3;
+    --app-text-muted: #94a3b8;
+    --app-sidebar: #020817;
+    --app-sidebar-soft: #0b1120;
+    --app-sidebar-text: #b7c5d8;
+    --app-brand: #14b8a6;
+    --app-brand-soft: rgba(20, 184, 166, 0.14);
+  }
+
+  html, body, #app {
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .app-shell {
+    background: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  .app-header {
+    background: color-mix(in srgb, var(--app-surface) 92%, transparent);
+    border-color: var(--app-border);
+    color: var(--app-text);
+  }
+
+  .app-sidebar {
+    background: linear-gradient(180deg, var(--app-sidebar) 0%, var(--app-sidebar-soft) 100%);
+    color: var(--app-sidebar-text);
+  }
+
+  .app-surface {
+    background: var(--app-surface);
+    border-color: var(--app-border);
+    color: var(--app-text);
+  }
+
+  .app-surface-soft {
+    background: var(--app-surface-2);
+    border-color: var(--app-border);
+    color: var(--app-text);
+  }
+
+  .app-surface-strong {
+    background: var(--app-surface-3);
+    border-color: var(--app-border);
+    color: var(--app-text);
+  }
+
+  .app-text {
+    color: var(--app-text);
+  }
+
+  .app-text-soft {
+    color: var(--app-text-soft);
+  }
+
+  .app-text-muted {
+    color: var(--app-text-muted);
+  }
+
+  .app-border {
+    border-color: var(--app-border);
+  }
+
+  .app-input {
+    background: var(--app-surface-2);
+    border-color: var(--app-border);
+    color: var(--app-text);
+  }
+
+  html.theme-dark .bg-white {
+    background-color: #0f172a !important;
+  }
+
+  html.theme-dark .bg-slate-50 {
+    background-color: #111827 !important;
+  }
+
+  html.theme-dark .bg-slate-100 {
+    background-color: #1e293b !important;
+  }
+
+  html.theme-dark .bg-slate-900\/50,
+  html.theme-dark .bg-slate-900\/60 {
+    background-color: rgba(2, 6, 23, 0.78) !important;
+  }
+
+  html.theme-dark .bg-white\/80,
+  html.theme-dark .bg-white\/85 {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+  }
+
+  html.theme-dark .bg-slate-50\/30,
+  html.theme-dark .bg-slate-50\/50 {
+    background-color: rgba(30, 41, 59, 0.38) !important;
+  }
+
+  html.theme-dark .border-slate-200,
+  html.theme-dark .border-slate-100 {
+    border-color: #334155 !important;
+  }
+
+  html.theme-dark .border-white\/70,
+  html.theme-dark .border-white\/80 {
+    border-color: rgba(71, 85, 105, 0.65) !important;
+  }
+
+  html.theme-dark .text-slate-800 {
+    color: #f8fafc !important;
+  }
+
+  html.theme-dark .text-slate-700 {
+    color: #e2e8f0 !important;
+  }
+
+  html.theme-dark .text-slate-600 {
+    color: #cbd5e1 !important;
+  }
+
+  html.theme-dark .text-slate-500,
+  html.theme-dark .text-slate-400 {
+    color: #94a3b8 !important;
+  }
+
+  html.theme-dark .text-slate-300 {
+    color: #cbd5e1 !important;
+  }
+
+  html.theme-dark .text-white {
+    color: #f8fafc !important;
+  }
+
+  html.theme-dark .hover\:bg-slate-50:hover {
+    background-color: #162033 !important;
+  }
+
+  html.theme-dark .hover\:bg-slate-100:hover {
+    background-color: #22304a !important;
+  }
+
+  html.theme-dark .hover\:border-blue-400:hover,
+  html.theme-dark .hover\:border-teal-400:hover,
+  html.theme-dark .hover\:border-orange-400:hover {
+    border-color: #38bdf8 !important;
+  }
+
+  html.theme-dark .shadow-slate-200\/50,
+  html.theme-dark .shadow-slate-200\/20,
+  html.theme-dark .shadow-slate-200\/60 {
+    --tw-shadow-color: rgba(2, 6, 23, 0.55) !important;
+  }
+
+  html.theme-dark input,
+  html.theme-dark textarea,
+  html.theme-dark select {
+    color: #e2e8f0;
+  }
+
+  html.theme-dark input::placeholder,
+  html.theme-dark textarea::placeholder {
+    color: #64748b;
+  }
+}

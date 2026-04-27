@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const assignmentSubmissionController = require('../controllers/assignmentSubmission.controller');
+const auth = require('../middleware/auth.middleware');
+const awaitHandlerFactory = require('../middleware/awaitHandlerFactory.middleware');
+
+router.get('/my', auth('Student'), awaitHandlerFactory(assignmentSubmissionController.getMySubmissions));
+router.get('/assignment/:assignmentId', auth('Admin', 'Teacher'), awaitHandlerFactory(assignmentSubmissionController.getByAssignment));
+router.post('/', auth('Student'), awaitHandlerFactory(assignmentSubmissionController.create));
+
+module.exports = router;
