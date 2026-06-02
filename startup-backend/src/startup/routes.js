@@ -11,6 +11,7 @@ const testRouter = require('../routes/test.route');
 const resultRouter = require('../routes/result.route');
 const assignmentRouter = require('../routes/assignment.route');
 const assignmentSubmissionRouter = require('../routes/assignmentSubmission.route');
+const analysisRouter = require('../routes/analysis.route');
 const HttpException = require('../utils/HttpException.utils');
 
 module.exports = async function(app){
@@ -35,6 +36,7 @@ module.exports = async function(app){
         app.use(`/api/v1/results`, resultRouter);
         app.use(`/api/v1/assignments`, assignmentRouter);
         app.use(`/api/v1/assignment-submissions`, assignmentSubmissionRouter);
+        app.use(`/api/v1/analysis`, analysisRouter);
             
         // 404 error
         app.all('*', (req, res, next) => {
