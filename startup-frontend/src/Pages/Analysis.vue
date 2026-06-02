@@ -130,9 +130,30 @@ const assignmentsData = ref({ assignmentCount: 0, submissionCount: 0, recentAssi
 
 const loadData = async () => {
   try {
-    const [testsRes, assignmentsRes] = await Promise.all([api.get('/tests/stats'), api.get('/assignments/stats')])
-    testsData.value = testsRes.data || testsData.value
-    assignmentsData.value = assignmentsRes.data || assignmentsData.value
+    // Dedicated report endpoint (separate from the home page stats API).
+    // Cache-busting param + no-cache header guarantee fresh data on every
+    // revisit, even with the PWA service worker / browser HTTP cache active.
+    const { data } = await api.get('/analysis/overview', {
+      params: { _ts: Date.now() },
+      headers: { 'Cache-Control': 'no-cache' }
+    })
+    const payload = data || {}
+    testsData.value = {
+      testCount: payload.testCount || 0,
+      userCount: payload.userCount || 0,
+      studentCount: payload.studentCount || 0,
+      teacherCount: payload.teacherCount || 0,
+      resultCount: payload.resultCount || 0,
+      averageScore: payload.averageScore || 0,
+      pendingTaskCount: payload.pendingTaskCount || 0,
+      completedTaskCount: payload.completedTaskCount || 0,
+      recentTests: payload.recentTests || []
+    }
+    assignmentsData.value = {
+      assignmentCount: payload.assignmentCount || 0,
+      submissionCount: payload.submissionCount || 0,
+      recentAssignments: payload.recentAssignments || []
+    }
   } catch (e) {
     console.error('Failed to load analysis data:', e)
   }
